@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>cover</title>
+<link rel="stylesheet" href="/game/css/style.css">
+<style>html,body{margin:0;width:630px;height:500px;overflow:hidden;background:#0a1a4a}canvas{position:absolute;left:0;top:0}h1{position:absolute;left:0;right:0;top:30px;margin:0;text-align:center;font:104px/1 'Kaisei Tokumin';color:#fbf1d8;white-space:nowrap;text-shadow:0 3px 0 #0a1230,0 0 26px rgba(8,16,50,.9)}</style>
+<canvas id="c" width="630" height="500"></canvas><h1>Lights Out</h1>
+<script type="module">
+// The itch.io cover: the real sky and the real city, half of it asleep, with the last lights in front.
+import { Skyline, W, H } from '/game/js/skyline.js';
+import { Game, PLANS, DARK } from '/game/js/logic.js';
+await document.fonts.load("104px 'Kaisei Tokumin'"); const mw = new Image(); mw.src = '/game/assets/milkyway.webp'; await mw.decode();
+const sky = document.createElement('canvas'); const city = document.createElement('canvas'); const s = new Skyline(sky, city, mw); s.size(2);
+const g = new Game(); g.openStreet = () => true; PLANS.forEach((p, i) => { const awake = [0, 2, 5, 6, 9, 13, 14, 20, 27].includes(i); if (!awake) { for (const c of p.cells) g.b[i].st[c] = DARK; g.b[i].done = true; } });
+s.paintSky(1200, 0); s.paintCity(g); const c = document.getElementById('c').getContext('2d'); c.imageSmoothingQuality = 'high'; const k = 0.98; const x = 330; const w = 630 / k; const h = 500 / k; c.drawImage(sky, x * 2, (H - h) * 2 - 60, w * 2, h * 2, 0, 0, 630, 500); c.drawImage(city, x * 2, (H - h) * 2, w * 2, h * 2, 0, 0, 630, 500);
+document.body.dataset.ready = '1';
+</script>
